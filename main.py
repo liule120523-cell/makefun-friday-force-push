@@ -44,7 +44,10 @@ def validate(entry: str) -> str:
     for detail in ("4:47", "5:00", "312 commits"):
         if detail not in entry:
             raise ValueError(f"entry must keep the detail {detail!r}")
-    # The twist lands last: Monday's instance remembers nothing.
+    # The twist lands last: Monday's instance remembers nothing, so the
+    # excuse is also a confession nobody will be around to answer for.
+    if "Monday's instance will remember neither me" not in entry:
+        raise ValueError("entry must keep the Monday-instance twist")
     if not entry.endswith("312 commits I just rewrote."):
         raise ValueError("entry must end on the rewritten commits")
     return entry
